@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>BPM Calculator</title>
+  <style>
+    .input-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    input[type="number"], input[readonly] {
+      background-color: #111;
+      border: 1px solid #fff;
+      color: #fff;
+      padding: 10px;
+      border-radius: 5px;
+      width: 150px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BPM Calculator</h1>
+    <div class="input-group">
+      <input type="number" id="bpm" placeholder="BPM">
+      <input type="number" id="cents" placeholder="Cents" step="1">
+    </div>
+    <input type="text" id="output" placeholder="Result BPM" readonly>
+  </div>
+  <script>
+    const bpmInput = document.getElementById('bpm');
+    const centsInput = document.getElementById('cents');
+    const output = document.getElementById('output');
+    function calculate() {
+      const bpm = parseFloat(bpmInput.value) || 0;
+      const cents = parseFloat(centsInput.value) || 0;
+      const result = bpm * Math.pow(2, cents / 1200);
+      output.value = result.toFixed(2);
+    }
+    bpmInput.addEventListener('input', calculate);
+    centsInput.addEventListener('input', calculate);
+  </script>
+</body>
+</html>
